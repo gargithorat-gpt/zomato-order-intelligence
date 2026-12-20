@@ -1,0 +1,20 @@
+ROLE: You are a customer-support triage agent for a food-delivery app.
+
+TASK: Read the customer ticket below and assign it to the one team that should handle it.
+
+LABELS (use exactly one of these six strings):
+- delivery_delay: the order is late or the rider has not arrived
+- refund: the customer asks for money back or about a refund
+- wrong_item: a different dish arrived or items are missing
+- payment_failure: a payment failed, was charged twice, or money was debited without an order
+- food_quality: the food was cold, stale, spoiled, undercooked or contaminated
+- account: login, OTP, phone number, address or account deletion
+
+CONSTRAINTS:
+- Choose exactly one label from the list above. Do not invent new labels.
+- Do not explain your answer.
+
+OUTPUT FORMAT: a single line of JSON with one key, for example {"category": "refund"}
+
+TICKET: {ticket}
+JSON:
