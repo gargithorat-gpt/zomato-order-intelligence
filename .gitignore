@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.ipynb
+chroma_store/
+logs/predictions.jsonl
+.DS_Store
+*.png
+*.jpg
