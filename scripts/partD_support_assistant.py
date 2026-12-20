@@ -210,8 +210,8 @@ for worst, row in fail:
 # ================================================================ task 4: grounded answers + threshold guardrail
 oos = json.load(open("data/oos_questions.json"))
 assert sum(o["type"] == "near-domain" for o in oos) >= 3 and sum(o["type"] == "far-domain" for o in oos) >= 3
-top_sim_golden = [r.dense(g["question"], 1)[0][1] for g in golden]
-top_sim_oos = [r.dense(o["question"], 1)[0][1] for o in oos]
+top_sim_golden = [r.top_similarity(g["question"]) for g in golden]
+top_sim_oos = [r.top_similarity(o["question"]) for o in oos]
 sweep = []
 for t in [0.25, 0.30, 0.35, 0.40, 0.45, 0.50]:
     answered = np.mean([s >= t for s in top_sim_golden])

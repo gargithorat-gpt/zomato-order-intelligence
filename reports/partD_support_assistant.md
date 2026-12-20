@@ -101,7 +101,7 @@ Rank of `expected_doc_id` in each top 10 ('miss' = not in the top 10):
 | The delivery partner is not picking up calls | ZPOL-DL-02 | miss | miss | miss | miss |
 | UPI debited my bank but there is no order in the app | ZPOL-PY-01 | 1 | 1 | 1 | 1 |
 | Can I pay cash for a 4,500 rupee party order? | ZPOL-PY-02 | 1 | 2 | 1 | 1 |
-| I want all my personal data erased | ZPOL-AC-01 | 5 | miss | 5 | 5 |
+| I want all my personal data erased | ZPOL-AC-01 | miss | miss | miss | miss |
 | How can I change the mobile number linked to my profile? | ZPOL-AC-02 | 1 | 1 | 1 | 1 |
 | The dal was spoiled, until when can I complain? | ZPOL-QL-01 | miss | miss | miss | miss |
 | I am allergic to peanuts, can the kitchen be told? | ZPOL-QL-02 | 2 | 2 | 2 | 2 |
@@ -113,10 +113,10 @@ Rank of `expected_doc_id` in each top 10 ('miss' = not in the top 10):
 
 | retriever | Hit Rate @3 | MRR |
 |---|---|---|
-| dense | 0.7500 | 0.6661 |
+| dense | 0.7500 | 0.6536 |
 | bm25 | 0.7500 | 0.6224 |
-| hybrid | 0.7500 | 0.6661 |
-| rerank | 0.7500 | 0.6661 |
+| hybrid | 0.7500 | 0.6536 |
+| rerank | 0.7500 | 0.6536 |
 
 No cross-encoder could be downloaded in this run, so row (d) is identical to row (c), as the brief allows.
 
@@ -126,7 +126,7 @@ Best retriever (Hit Rate @3, then MRR): **dense**. `answer()` uses it.
 
 - *The delivery partner is not picking up calls* (expected `ZPOL-DL-02`). Ranks outside the top 3: dense (miss), bm25 (miss), hybrid (miss), rerank (miss). Cause: **vocabulary mismatch**: the question and the policy share almost no words (shared content words: none), so keyword matching has nothing to hold on to. No retriever fixes it, which is a valid finding. A query rewrite (an LLM paraphrase into policy wording) or an alias list mapping customer words to policy terms (for example 'paneer roll' → 'item', 'erased' → 'deletion') would fix it.
 
-- *I want all my personal data erased* (expected `ZPOL-AC-01`). Ranks outside the top 3: dense (5), bm25 (miss), hybrid (5), rerank (5). Cause: **vocabulary mismatch**: the question and the policy share almost no words (shared content words: none), so keyword matching has nothing to hold on to. No retriever fixes it, which is a valid finding. A query rewrite (an LLM paraphrase into policy wording) or an alias list mapping customer words to policy terms (for example 'paneer roll' → 'item', 'erased' → 'deletion') would fix it.
+- *I want all my personal data erased* (expected `ZPOL-AC-01`). Ranks outside the top 3: dense (miss), bm25 (miss), hybrid (miss), rerank (miss). Cause: **vocabulary mismatch**: the question and the policy share almost no words (shared content words: none), so keyword matching has nothing to hold on to. No retriever fixes it, which is a valid finding. A query rewrite (an LLM paraphrase into policy wording) or an alias list mapping customer words to policy terms (for example 'paneer roll' → 'item', 'erased' → 'deletion') would fix it.
 
 
 ## 4. Grounded answers and the similarity-threshold guardrail
@@ -273,4 +273,15 @@ Answers produced:
 
 **Human check of the judge** (first 8 golden answers, graded by hand on accuracy 1 to 5 in `experiments/human_accuracy_grades.json`):
 
-*Pending: fill in `my_accuracy_score_1_to_5` for the 8 answers in that file (answers must match this run) and re-run this script.*
+| question | my score | judge score | abs diff |
+|---|---|---|---|
+| I never received the paneer roll I paid for, can I get compensated? | 1 | 1 | 0 |
+| How long until my cancelled order's money comes back? | 1 | 1 | 0 |
+| The restaurant already started cooking and I cancelled, what do I get back? | 1 | 1 | 0 |
+| My food came 40 minutes later than promised, do I get anything? | 5 | 5 | 0 |
+| The delivery partner is not picking up calls | 1 | 1 | 0 |
+| UPI debited my bank but there is no order in the app | 5 | 5 | 0 |
+| Can I pay cash for a 4,500 rupee party order? | 1 | 1 | 0 |
+| I want all my personal data erased | 1 | 1 | 0 |
+
+Mean absolute difference **0.00**. Share within one point **100%**.

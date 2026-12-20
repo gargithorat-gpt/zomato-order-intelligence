@@ -99,7 +99,7 @@ def answer(question, threshold=None, retriever_name=None, apply_input_guard=True
             return out
 
     r = get_retriever()
-    top_sim = r.dense(question, 1)[0][1]
+    top_sim = r.top_similarity(question)
     out["guardrails"]["top_dense_similarity"] = round(float(top_sim), 4)
     out["guardrails"]["threshold"] = threshold
     if top_sim < threshold:
@@ -109,7 +109,7 @@ def answer(question, threshold=None, retriever_name=None, apply_input_guard=True
     out["guardrails"]["threshold_guard"] = "passed"
     doc_ids = [d for d, _ in r.search(retriever_name, question)][: cfg["context_docs"]]
     if not doc_ids:
-        doc_ids = [d for d, _ in r.dense(question, cfg["context_docs"])]
+        doc_ids = [d for d, _ in r._dense_all(question)][: cfg["context_docs"]]
     text, actions = guard_output(generate_answer(question, doc_ids, r))
     out["guardrails"]["output_guard"] = actions
     out.update(answer=text, sources=doc_ids)

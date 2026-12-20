@@ -73,10 +73,23 @@ class Retriever:
         self.cross_encoder = get_cross_encoder()
 
     # (a) dense: cosine similarity = 1 - Chroma cosine distance
-    def dense(self, query, n=TOP_N, where=None):
+    def _dense_all(self, query, where=None):
+        """Every document scored, sorted by similarity with ties broken by doc_id, so the ranking is the same on
+        every run (the HNSW index alone returns tied documents in no fixed order)."""
         q = self.embedder.encode([query])[0].tolist()
-        res = self.col.query(query_embeddings=[q], n_results=min(n, len(self.docs)), where=where)
-        return [(i, 1.0 - d) for i, d in zip(res["ids"][0], res["distances"][0])]
+        res = self.col.query(query_embeddings=[q], n_results=len(self.docs), where=where)
+        hits = [(i, 1.0 - d) for i, d in zip(res["ids"][0], res["distances"][0])]
+        return sorted(hits, key=lambda t: (-round(t[1], 9), t[0]))
+
+    def dense(self, query, n=TOP_N, where=None):
+        """Like BM25, only documents with a positive similarity count as retrieved: a policy that shares nothing
+        with the question (similarity 0) is not a match, whatever position a tie-break would give it."""
+        return [h for h in self._dense_all(query, where) if h[1] > 1e-9][:n]
+
+    def top_similarity(self, query):
+        """Highest dense cosine similarity (0 if nothing matches); used by the threshold guardrail."""
+        hits = self._dense_all(query)
+        return float(hits[0][1]) if hits else 0.0
 
     # (b) BM25 over letters-and-digits tokens; only documents with a positive score are returned
     def bm25_search(self, query, n=TOP_N):
