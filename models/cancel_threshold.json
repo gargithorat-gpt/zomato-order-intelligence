@@ -1,0 +1,8 @@
+{
+  "threshold": 0.1,
+  "model": "(a) logistic regression, default",
+  "cost_fn_inr": 120,
+  "cost_fp_inr": 15,
+  "chosen_on": "out-of-fold predicted probabilities on the training set (stratified 5-fold, seed 42)",
+  "train_oof_cost_per_1000": 5673.599498327759
+}
