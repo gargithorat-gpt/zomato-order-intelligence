@@ -1,0 +1,10 @@
+{
+  "model": "Lasso",
+  "run_id": "R05_lasso",
+  "params": {
+    "alpha": 0.01291549665014884
+  },
+  "cv_rmse_min": 5.414012158459305,
+  "baseline_test_rmse": 14.749624085190185,
+  "note": "cv_rmse_min is used by the API as the +/- range shown with each estimate"
+}
