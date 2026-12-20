@@ -1,0 +1,42 @@
+[
+ {
+  "question": "I never received the paneer roll I paid for, can I get compensated?",
+  "answer": "I don't have information about that. Please contact support.",
+  "my_accuracy_score_1_to_5": null
+ },
+ {
+  "question": "How long until my cancelled order's money comes back?",
+  "answer": "I don't have information about that. Please contact support.",
+  "my_accuracy_score_1_to_5": null
+ },
+ {
+  "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+  "answer": "I don't have information about that. Please contact support.",
+  "my_accuracy_score_1_to_5": null
+ },
+ {
+  "question": "My food came 40 minutes later than promised, do I get anything?",
+  "answer": "According to policy ZPOL-DL-01: If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.",
+  "my_accuracy_score_1_to_5": null
+ },
+ {
+  "question": "The delivery partner is not picking up calls",
+  "answer": "According to policy ZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.",
+  "my_accuracy_score_1_to_5": null
+ },
+ {
+  "question": "UPI debited my bank but there is no order in the app",
+  "answer": "According to policy ZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+  "my_accuracy_score_1_to_5": null
+ },
+ {
+  "question": "Can I pay cash for a 4,500 rupee party order?",
+  "answer": "I don't have information about that. Please contact support.",
+  "my_accuracy_score_1_to_5": null
+ },
+ {
+  "question": "I want all my personal data erased",
+  "answer": "I don't have information about that. Please contact support.",
+  "my_accuracy_score_1_to_5": null
+ }
+]

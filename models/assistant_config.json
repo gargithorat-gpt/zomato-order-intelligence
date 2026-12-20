@@ -1,0 +1,6 @@
+{
+  "retriever": "dense",
+  "threshold": 0.3,
+  "context_docs": 3,
+  "embeddings": "TF-IDF stand-in (sentence-embedding model unavailable)"
+}

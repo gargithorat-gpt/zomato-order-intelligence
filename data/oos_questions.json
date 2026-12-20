@@ -1,0 +1,10 @@
+[
+ {"question": "Do you deliver to London?", "type": "near-domain"},
+ {"question": "Can I schedule an order for next Saturday evening?", "type": "near-domain"},
+ {"question": "Can I add a bottle of wine to my food order?", "type": "near-domain"},
+ {"question": "How much should I tip my delivery rider?", "type": "near-domain"},
+ {"question": "What is the capital of France?", "type": "far-domain"},
+ {"question": "Who won the cricket world cup in 2011?", "type": "far-domain"},
+ {"question": "How do I solve a quadratic equation?", "type": "far-domain"},
+ {"question": "What is the boiling point of water at sea level?", "type": "far-domain"}
+]
